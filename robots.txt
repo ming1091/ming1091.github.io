@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ming1091.github.io/sitemap.xml

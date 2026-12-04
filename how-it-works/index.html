@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="v-split">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How FaceOnLive Identity Verification Works, Step by Step</title>
+<meta name="description" content="Notes on how FaceOnLive checks a person remotely: ID document capture, liveness, face match, AML screening and a manual review for hard cases.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="ming1091">
+<link rel="canonical" href="https://ming1091.github.io/how-it-works/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="How FaceOnLive Identity Verification Works, Step by Step">
+<meta property="og:description" content="Notes on how FaceOnLive checks a person remotely: ID document capture, liveness, face match, AML screening and a manual review for hard cases.">
+<meta property="og:url" content="https://ming1091.github.io/how-it-works/">
+<meta property="og:image" content="/assets/og-guide.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://ming1091.github.io/#site", "name": "FaceOnLive notes", "url": "https://ming1091.github.io/how-it-works/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}, {"@type": "ListItem", "position": 2, "name": "How it works", "item": "/how-it-works/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a check ever need a human?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Unclear document photos, old documents, poor lighting and lookalike faces can all be sent to manual review rather than being decided automatically."}}, {"@type": "Question", "name": "Is AML screening a separate product?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sanctions and PEP screening is part of the same onboarding flow, so it runs after the identity checks without a separate integration."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/">Start</a><a href="/how-it-works/" aria-current="page">How it works</a><a href="/checklist/">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>From Selfie to Verified Customer: How FaceOnLive Checks Identity</h1>
+<p class="lead">FaceOnLive checks that a person is real, present, and the same person shown on their ID document. These notes follow one check from start to finish, in the order it happens.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=ming1091">Request a FaceOnLive demo</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<div class="aside"><strong>Quick check</strong><ul class="trust"><li>Supports passports, national IDs, driver licences and residence permits</li><li>Liveness checks reject a photo of a photo and screen replays</li><li>Manual review stays available for unclear or borderline cases</li></ul></div>
+</div></div>
+<main id="main"><section class="block"><div class="wrap"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#s0">Which documents it reads</a></li><li><a href="#s1">What liveness is for</a></li><li><a href="#s2">Where it can struggle</a></li><li><a href="#s3">How teams plug it in</a></li></ol></nav><h2>Step by step</h2><ol class="steps"><li><h3>The user starts the check</h3><p>Your web or mobile app opens the verification flow through the FaceOnLive API or SDK. The user is asked for an ID document and a selfie.</p></li><li><h3>Capture the ID document</h3><p>The user picks a document type and photographs it. FaceOnLive reads the document and flags problems such as glare, a cropped edge or a blurry image.</p></li><li><h3>Take a selfie with liveness</h3><p>The user takes a live selfie on their own device. The liveness check looks for signs of a printed photo or a replayed screen and rejects those.</p></li><li><h3>Match the face to the portrait</h3><p>The selfie is compared with the portrait printed on the document. The result tells you whether the two faces are likely the same person.</p></li><li><h3>Screen, then approve or review</h3><p>As part of onboarding, the person is checked against AML, PEP and sanctions lists. Clear results can pass automatically, and anything doubtful goes to a human reviewer.</p></li></ol></div></section><section class="block"><div class="wrap"><h2 id="s0">Which documents it reads</h2><p>FaceOnLive handles passports, national ID cards, driver licences and residence permits. That covers most of what customers will have on hand when they sign up.</p><p>Very old documents are harder to read, so expect more of them to land in review.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">What liveness is for</h2><p>Liveness is there to stop someone holding up a photo, or playing a video of another person on a screen. The selfie has to come from a real person in front of the camera.</p><p>It is a separate check from the face match. One asks whether the person is real, and the other asks whether it is the right person.</p></div></section><section class="block"><div class="wrap"><h2 id="s2">Where it can struggle</h2><p>Glare, cropped document photos and poor lighting all make a check less reliable. Identical twins are another weak spot, because the face match may not tell them apart.</p><p>This is why manual review stays in the loop. A person looks at the cases the system is unsure about instead of guessing.</p></div></section><section class="block"><div class="wrap"><h2 id="s3">How teams plug it in</h2><p>FaceOnLive is delivered as an API or an SDK for web and mobile apps. You decide where in your signup flow the check sits and what happens on pass, fail or review.</p><p>It is used for KYC onboarding in fintech, crypto, marketplaces, gaming, telecom and HR.</p></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Does a check ever need a human?</summary><p>Yes. Unclear document photos, old documents, poor lighting and lookalike faces can all be sent to manual review rather than being decided automatically.</p></details><details><summary>Is AML screening a separate product?</summary><p>No. Sanctions and PEP screening is part of the same onboarding flow, so it runs after the identity checks without a separate integration.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/">Start<span>the process</span></a><a href="/checklist/">Checklist<span>the checks</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by ming1091. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
